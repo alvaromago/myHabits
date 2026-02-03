@@ -4,3 +4,21 @@ div {
     align-items: center;
     flex-direction: column;
 }
+
+h2 {
+    margin-bottom: 0px;
+}
+
+ul {
+    padding: 0px;
+}
+
+li {
+    list-style: none;
+}
+
+button {
+    margin-left: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
