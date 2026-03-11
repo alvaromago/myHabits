@@ -16,6 +16,11 @@ function renderHabitos() {
 		const nombre = document.createElement("span");
 		nombre.textContent = habito.nombre;
 
+		const racha = calcularRacha(habito);
+
+		const info = document.createElement("span");
+		info.textContent = `: ${racha} día${racha !== 1 ? "s" : ""}`;
+
 		const boton = document.createElement("button");
 
 		const hoy = getHoy();
@@ -32,6 +37,7 @@ function renderHabitos() {
 		});
 
 		li.appendChild(nombre);
+		li.appendChild(info);
 		li.appendChild(boton);
 		habitList.appendChild(li);
 	});
@@ -64,6 +70,27 @@ function toggleHabitoHoy(habito) {
 	} else {
 		habito.historial.push(hoy);
 	}
+}
+
+function calcularRacha(habito) {
+	const historial = habito.historial;
+	if (historial.length === 0) return 0;
+
+	let racha = 0;
+	let dia = new Date();
+
+	while (true) {
+		const fecha = dia.toISOString().split("T")[0];
+
+		if (historial.includes(fecha)) {
+			racha++;
+			dia.setDate(dia.getDate() - 1);
+		} else {
+			break;
+		}
+	}
+
+	return racha;
 }
 
 function saveHabits() {
