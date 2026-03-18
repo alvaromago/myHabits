@@ -17,8 +17,35 @@ li {
     list-style: none;
 }
 
+span {
+    font-weight: 700;
+    font-size: larger;
+}
+
 button {
     margin-left: 10px;
     margin-top: 5px;
     margin-bottom: 5px;
+    width: 100px;
+    height: 30px;
+}
+
+.dias-container {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    margin: 15px;
+}
+
+.dia {
+    padding: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 16px;
+    width: 50px;
+}
+
+.dia.completado {
+    background-color: green;
+    color: white;
 }

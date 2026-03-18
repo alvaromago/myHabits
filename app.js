@@ -30,15 +30,45 @@ function renderHabitos() {
 			boton.textContent = "Hecho hoy";
 		}
 
+		const contenedorDias = document.createElement("div");
+		contenedorDias.classList.add("dias-container");
+
+		const dias = getUltimos7Dias();
+
 		boton.addEventListener("click", () => {
 			toggleHabitoHoy(habito);
 			renderHabitos();
 			saveHabits();
 		});
 
+		dias.forEach((fecha) => {
+			const diaElemento = document.createElement("div");
+			diaElemento.classList.add("dia");
+
+			if (habito.historial.includes(fecha)) {
+				diaElemento.classList.add("completado");
+			}
+
+			diaElemento.textContent = fecha.slice(5);
+
+			diaElemento.addEventListener("click", () => {
+				if (habito.historial.includes(fecha)) {
+					habito.historial = habito.historial.filter((f) => f !== fecha);
+				} else {
+					habito.historial.push(fecha);
+				}
+
+				saveHabits();
+				renderHabitos();
+			});
+
+			contenedorDias.appendChild(diaElemento);
+		});
+
 		li.appendChild(nombre);
 		li.appendChild(info);
 		li.appendChild(boton);
+		li.appendChild(contenedorDias);
 		habitList.appendChild(li);
 	});
 }
@@ -95,4 +125,19 @@ function calcularRacha(habito) {
 
 function saveHabits() {
 	localStorage.setItem("habitos", JSON.stringify(habitos));
+}
+
+function getUltimos7Dias() {
+	const dias = [];
+	const hoy = new Date();
+
+	for (let i = 0; i < 7; i++) {
+		const dia = new Date(hoy);
+		dia.setDate(hoy.getDate() - i);
+
+		const fecha = dia.toISOString().split("T")[0];
+		dias.push(fecha);
+	}
+
+	return dias.reverse();
 }
